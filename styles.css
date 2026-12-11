@@ -501,3 +501,69 @@ table.ref td:first-child { font-weight: 800; width: 26%; }
 
 body.quiz .tabbar { display: none; }
 body.noscroll { overflow: hidden; }
+
+/* ---------- medical touches: H&E stain colours, part icons, ECG, tissue pattern ---------- */
+:root {
+  --imm: #c0396a;      /* eosin pink */
+  --imm-soft: #fbe4ec;
+  --gen: #5a48a6;      /* hematoxylin purple */
+  --gen-soft: #e9e5f8;
+  --neo: #c9602f;
+  --neo-soft: #fbe6d7;
+  --tissue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%237a5a8a' stroke-opacity='.10' stroke-width='1.2'%3E%3Cpath d='M30 18c13-1 24 8 24 20s-11 22-24 21S6 50 7 38s10-19 23-20z'/%3E%3Ccircle cx='32' cy='37' r='7' fill='%237a5a8a' fill-opacity='.06'/%3E%3Cpath d='M150 40c15 0 26 10 25 22s-12 20-26 19-24-9-23-21 9-20 24-20z'/%3E%3Ccircle cx='148' cy='60' r='8' fill='%237a5a8a' fill-opacity='.06'/%3E%3Cpath d='M92 120c11 0 20 8 20 18s-9 17-20 17-19-8-19-18 8-17 19-17z'/%3E%3Ccircle cx='93' cy='137' r='6' fill='%237a5a8a' fill-opacity='.06'/%3E%3Cpath d='M190 160c12 0 21 9 20 20s-10 18-21 18-20-8-19-19 8-19 20-19z'/%3E%3Ccircle cx='190' cy='178' r='6.5' fill='%237a5a8a' fill-opacity='.06'/%3E%3Cpath d='M28 170c10 0 17 7 17 15s-8 15-17 15-16-7-16-15 6-15 16-15z'/%3E%3Ccircle cx='29' cy='185' r='5' fill='%237a5a8a' fill-opacity='.06'/%3E%3Ccircle cx='70' cy='75' r='2.5'/%3E%3Ccircle cx='120' cy='100' r='2'/%3E%3Ccircle cx='205' cy='110' r='2.5'/%3E%3Ccircle cx='140' cy='205' r='2'/%3E%3C/svg%3E");
+}
+:root.dark {
+  --imm: #f08db0;
+  --imm-soft: #3a1c2a;
+  --gen: #b3a6f2;
+  --gen-soft: #262140;
+  --neo: #e58a5c;
+  --neo-soft: #3d2619;
+  --tissue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23d9c3e8' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M30 18c13-1 24 8 24 20s-11 22-24 21S6 50 7 38s10-19 23-20z'/%3E%3Ccircle cx='32' cy='37' r='7' fill='%23d9c3e8' fill-opacity='.04'/%3E%3Cpath d='M150 40c15 0 26 10 25 22s-12 20-26 19-24-9-23-21 9-20 24-20z'/%3E%3Ccircle cx='148' cy='60' r='8' fill='%23d9c3e8' fill-opacity='.04'/%3E%3Cpath d='M92 120c11 0 20 8 20 18s-9 17-20 17-19-8-19-18 8-17 19-17z'/%3E%3Ccircle cx='93' cy='137' r='6' fill='%23d9c3e8' fill-opacity='.04'/%3E%3Cpath d='M190 160c12 0 21 9 20 20s-10 18-21 18-20-8-19-19 8-19 20-19z'/%3E%3Ccircle cx='190' cy='178' r='6.5' fill='%23d9c3e8' fill-opacity='.04'/%3E%3Cpath d='M28 170c10 0 17 7 17 15s-8 15-17 15-16-7-16-15 6-15 16-15z'/%3E%3Ccircle cx='29' cy='185' r='5' fill='%23d9c3e8' fill-opacity='.04'/%3E%3Ccircle cx='70' cy='75' r='2.5'/%3E%3Ccircle cx='120' cy='100' r='2'/%3E%3Ccircle cx='205' cy='110' r='2.5'/%3E%3Ccircle cx='140' cy='205' r='2'/%3E%3C/svg%3E");
+}
+body::before {
+  background:
+    radial-gradient(900px 500px at 5% -10%, color-mix(in srgb, var(--imm) 12%, transparent), transparent 60%),
+    radial-gradient(800px 500px at 105% 0%, color-mix(in srgb, var(--gen) 12%, transparent), transparent 60%),
+    var(--tissue);
+  background-size: auto, auto, 220px 220px;
+}
+.p-imm { --pc: var(--imm); --pc-soft: var(--imm-soft); }
+.p-gen { --pc: var(--gen); --pc-soft: var(--gen-soft); }
+.p-neo { --pc: var(--neo); --pc-soft: var(--neo-soft); }
+
+/* brand mark with a small heartbeat badge */
+.brand-mark { position: relative; }
+.brand-mark .beat {
+  position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 7px;
+  display: grid; place-items: center; background: var(--surface); color: var(--imm);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.brand-mark .beat .icon { width: 13px; height: 13px; stroke-width: 2.6; }
+
+/* ECG trace across the hero card */
+.hero { position: relative; overflow: hidden; }
+.hero > :not(.ecg) { position: relative; }
+.ecg { position: absolute; left: 0; right: 0; bottom: 2px; width: 100%; height: 34px; pointer-events: none; }
+.ecg path {
+  fill: none; stroke: var(--imm); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; opacity: .22;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: ecgDraw 2.4s .2s var(--ease) forwards;
+}
+@keyframes ecgDraw { to { stroke-dashoffset: 0; } }
+
+/* part headings and lecture cards in stain colours */
+.part-head { gap: 9px; }
+.part-head .part-ic { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--pc-soft); color: var(--pc); }
+.lec.has-ic { grid-template-columns: auto 1fr auto; }
+.lec-ic {
+  grid-row: span 1; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--pc-soft); color: var(--pc); font-size: 15px;
+}
+.lec-ic b { font-weight: 800; }
+.lec.has-ic .meter { grid-column: 1 / -1; }
+.lec.has-ic { border-left: 3px solid color-mix(in srgb, var(--pc) 55%, transparent); }
+.lec .meter .g { background: var(--good); }
+.pill.part { background: var(--pc-soft); color: var(--pc); border-color: transparent; }
+.pill .icon { width: 14px; height: 14px; }
+.qcard { border-top: 3px solid color-mix(in srgb, var(--pc, var(--accent)) 60%, transparent); }

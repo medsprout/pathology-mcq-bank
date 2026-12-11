@@ -1,6 +1,6 @@
 /* Offline support: app files are served from cache and refreshed in the background. */
-const CACHE = 'pmcq-v2';
-const SHELL = ['./', 'index.html', 'styles.css?v=2', 'data.js?v=2', 'app.js?v=2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'apple-touch-icon.png'];
+const CACHE = 'pmcq-v3';
+const SHELL = ['./', 'index.html', 'styles.css?v=3', 'data.js?v=2', 'app.js?v=3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

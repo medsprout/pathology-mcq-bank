@@ -29,6 +29,12 @@ function relDate(t) {
 /* ================= units (lecture groups) ================= */
 const PART_ORDER = ['Immunopathology', 'Genetic Disorders', 'Neoplasia'];
 const PART_LABEL = { 'Immunopathology': 'Part I · Immunopathology', 'Genetic Disorders': 'Part II · Genetic Disorders', 'Neoplasia': 'Part III · Neoplasia' };
+const PART_META = {
+  'Immunopathology': { cls: 'p-imm', icon: 'antibody' },
+  'Genetic Disorders': { cls: 'p-gen', icon: 'dna' },
+  'Neoplasia': { cls: 'p-neo', icon: 'cell' }
+};
+const ECG = `<svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 34h150l8-6 8 6h22l7 10 10-40 10 44 7-14h24l10-8 12 8h120l8-6 8 6h22l7 10 10-40 10 44 7-14h24l10-8 12 8h46"/></svg>`;
 const unitKey = q => q.source === 'original' ? 'orig:' + q.part : 'lec:' + q.lecture;
 const UNITS = (() => {
   const m = new Map();
@@ -238,7 +244,7 @@ function greeting() {
 
 function homeTopbar() {
   return `<header class="topbar">
-    <div class="brand grow"><div class="brand-mark">${ic('micro')}</div>
+    <div class="brand grow"><div class="brand-mark">${ic('micro')}<span class="beat">${ic('pulse', 'sm')}</span></div>
       <div style="min-width:0"><h1>Pathology MCQ Bank</h1><p>University of Al-Ameed · 3rd year</p></div></div>
     <button class="icon-btn" data-act="theme" aria-label="Toggle dark mode">${ic(isDark() ? 'sun' : 'moon')}</button>
     <button class="icon-btn" data-act="settings" aria-label="Settings">${ic('sliders')}</button>
@@ -267,12 +273,14 @@ function viewHome() {
 
   const parts = PART_ORDER.map(part => {
     const units = UNITS.filter(u => u.part === part);
-    return `<div class="part-head"><span class="dot"></span>${PART_LABEL[part]}</div>
+    const pm = PART_META[part];
+    return `<div class="part-head ${pm.cls}"><span class="part-ic">${ic(pm.icon, 'sm')}</span>${PART_LABEL[part]}</div>
       <div class="lec-list">${units.map(u => {
         const x = statsFor(u.ids);
         const accTxt = x.acc == null ? '<span style="color:var(--muted)">—</span>' : x.acc + '%';
         const status = x.a === 0 ? 'Not started' : x.a === x.n ? 'Done' : `${x.a}/${x.n}`;
-        return `<button class="card lec" data-act="unit" data-key="${esc(u.key)}">
+        return `<button class="card lec has-ic ${pm.cls}" data-act="unit" data-key="${esc(u.key)}">
+          <span class="lec-ic">${u.num ? `<b class="num">${u.num}</b>` : ic('micro', 'sm')}</span>
           <div><div class="t">${esc(u.title)}</div><div class="s">${esc(u.sub)} · ${x.n} questions</div></div>
           <div class="acc ${accClass(x.acc)} num">${accTxt}<small>${status}</small></div>
           <div class="meter"><i class="g" style="width:${x.c / x.n * 100}%"></i><i class="b" style="width:${x.w / x.n * 100}%"></i></div>
@@ -285,7 +293,7 @@ function viewHome() {
     <div class="history">${recent.map(histRow).join('')}</div>` : '';
 
   app.innerHTML = `<div class="view">${homeTopbar()}
-    <section class="card hero">
+    <section class="card hero">${ECG}
       ${ring(pct, pct + '%', 'done')}
       <div><h2>${greeting()}</h2><p>${msg}</p>
         <div class="stats-row">
@@ -466,8 +474,8 @@ function cardHtml(fresh) {
       ${q.explanation && q.explanation !== q.why ? `<div class="en">${esc(q.explanation)}</div>` : ''}
       <div class="src">Source: ${esc(q.lecture)} · ${esc(q.origRef)}</div></div>`;
   }
-  return `<article class="card qcard" aria-label="Question ${s.idx + 1}">
-    <div class="qmeta"><span class="pill accent">${u.num ? 'Lec ' + u.num : 'Original'}</span><span class="pill">${esc(q.part)}</span></div>
+  return `<article class="card qcard ${PART_META[q.part].cls}" aria-label="Question ${s.idx + 1}">
+    <div class="qmeta"><span class="pill accent">${u.num ? 'Lec ' + u.num : 'Original'}</span><span class="pill part ${PART_META[q.part].cls}">${ic(PART_META[q.part].icon, 'sm')}${esc(q.part)}</span></div>
     <h2 class="stem">${esc(q.stem)}</h2>
     <div class="opts" role="group" aria-label="Answer options">${opts}</div>${explain}</article>`;
 }
